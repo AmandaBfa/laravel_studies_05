@@ -84,14 +84,68 @@ class MainController extends Controller
         //         ['product_name', 'like', 'A%'], // produtos que começam com a letra A
         //     ])->get();
 
-        $products = DB::table('products')
-            ->where('price', '>', 90)
-            ->orWhere(function (Builder $query) {
-                $query->where('product_name', 'Banana')
-                    ->orWhere('product_name', 'Cereja');
-            })->get();
+        // $products = DB::table('products')
+        //     ->where('price', '>', 90)
+        //     ->orWhere(function (Builder $query) {
+        //         $query->where('product_name', 'Banana')
+        //             ->orWhere('product_name', 'Cereja');
+        //     })->get();
 
-        $this->showRawTable($products);
+
+        // $products = DB::table('products')
+        //     ->where('product_name', 'not like', 'M%')
+        //     ->get();
+
+        // mesma coisa que o código acima, mas com o método whereNotLike
+        // $products = DB::table('products')
+        //     ->whereNot('product_name', 'like', 'M%')
+        //     ->get();
+
+
+        // $results = DB::table('clients')
+        //     ->whereAny(['client_name', 'email'], 'like', '%va%')
+        //     ->get();
+
+
+        // $products = DB::table('products')
+        //     ->whereBetween('price', [25, 50]) // produtos com preço entre 25 e 50
+        //     ->get();
+        // SELECT * FROM products WHERE price BETWEEN 25 AND 50
+
+
+        // $products = DB::table('products')
+        //     ->whereNotBetween('price', [25, 50]) // produtos com preço entre 25 e 50
+        //     ->get();
+        // SELECT * FROM products WHERE price NOT BETWEEN 25 AND 50
+
+
+        // $products = DB::table('products')
+        //     ->whereIn('id', [1, 3, 5]) // produtos com id 1, 3 ou 5
+        //     ->get();
+        // SELECT * FROM products WHERE id = 1 OR id = 3 OR id = 5
+
+
+        // $products = DB::table('products')
+        //     ->whereNotIn('id', [1, 3, 5]) // produtos com id 1, 3 ou 5
+        //     ->get();
+
+
+        // $clients = DB::table('clients')
+        //     ->whereNotNull('deleted_at') // produtos que foram deletados (soft delete)
+        //     ->get();
+        // SELECT * FROM clients WHERE deleted_at IS NOT NULL
+
+
+        // $clients = DB::table('clients')
+        //     ->whereDate('created_at', '2032-01-22')
+        //     ->get();
+
+
+        $clients = DB::table('clients')
+            ->whereDay('created_at', '10')
+            ->get();
+
+        $this->showRawTable($clients);
         // $this->showRawData($products);
         // $this->showRawTable($clients);
     }
