@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Database\Query\Builder;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
@@ -71,11 +72,24 @@ class MainController extends Controller
         //     ->get();
         // SELECT * FROM products WHERE price > 50 AND product_name LIKE 'A%'
 
-        $products = DB::table('products')
-            ->where('price', '>', 80)
-            ->orWhere('product_name', 'like', 'A%') // produtos que começam com a letra A
-            ->get();
+        // $products = DB::table('products')
+        //     ->where('price', '>', 80)
+        //     ->orWhere('product_name', 'like', 'A%') // produtos que começam com a letra A
+        //     ->get();
         // SELECT * FROM products WHERE price > 80 OR product_name LIKE 'A%'
+
+        // $products = DB::table('products')
+        //     ->where([
+        //         ['price', '>', 80],
+        //         ['product_name', 'like', 'A%'], // produtos que começam com a letra A
+        //     ])->get();
+
+        $products = DB::table('products')
+            ->where('price', '>', 90)
+            ->orWhere(function (Builder $query) {
+                $query->where('product_name', 'Banana')
+                    ->orWhere('product_name', 'Cereja');
+            })->get();
 
         $this->showRawTable($products);
         // $this->showRawData($products);
