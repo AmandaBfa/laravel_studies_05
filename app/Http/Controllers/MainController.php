@@ -11,10 +11,41 @@ class MainController extends Controller
     {
         // as queries são comandos no php que interagem com o bd, como se fossem comandos SQL
 
-        $clients = DB::table('clients')->get(); // SELECT * FROM clients
+        // devolvendo todos os dados de uma tabela
+        // $clients = DB::table('clients')->get(); // SELECT * FROM clients
 
-        // $this->showRawData($clients); 
-        $this->showRawTable($clients);
+        // apresentando num array associativo
+        // $clients = DB::table('clients')->get()->toArray(); // converte o resultado para um array
+
+        // apresentando num array de arrays associativo
+        // $results = DB::table('products')->get()->map(function ($item) {
+        //     return (array) $item; // converte cada item do resultado para um array associativo
+        // });
+
+        // apresentando os dados a partir dos resultados
+        // $products = DB::table('products')->get();
+        // foreach ($products as $product) {
+        //     echo $product->product_name . '<br>';
+        // }
+
+        // obter apenas algumas colunas
+        // $products = DB::table('products')->get(['product_name', 'price']);
+
+        // pluck - obter de forma simples os dados de uma coluna específica
+        // $results = DB::table('products')->pluck('product_name');
+
+        // devolver apenas a primeira linha de um resultado
+        // $results = DB::table('products')->get()->first();
+
+        // devolver apenas a ultima linha de um resultado
+        // $results = DB::table('products')->get()->last();
+
+        // SELECT *FROM products WHERE id = 10
+        $results = DB::table('products')->find(10);
+
+        $this->showRawData($results);
+        // $this->showRawData($products);
+        // $this->showRawTable($clients);
     }
 
     private function showRawData($data)
