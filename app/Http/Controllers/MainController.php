@@ -141,13 +141,46 @@ class MainController extends Controller
         //     ->get();
 
 
-        $clients = DB::table('clients')
-            ->whereDay('created_at', '10')
-            ->get();
+        // $clients = DB::table('clients')
+        //     ->whereDay('created_at', '10')
+        //     ->get();
 
-        $this->showRawTable($clients);
+
+
         // $this->showRawData($products);
         // $this->showRawTable($clients);
+
+        // =========================================
+
+        // queres ir buscar dados agregados
+        // $count = DB::table('products')->count(); // conta o número de produtos
+        // $max_prince = DB::table('products')->max('price'); // preço máximo dos produtos
+        // $min_prince = DB::table('products')->min('price'); // preço mínimo
+        // $avg_prince = DB::table('products')->avg('price'); // preço médio dos produtos
+        // $sum_princes = DB::table('products')->sum('price'); // soma dos preços dos produtos    
+
+        // echo "<pre>";
+        // print_r([
+        //     'count' => $count,
+        //     'max_price' => $max_prince,
+        //     'min_price' => $min_prince,
+        //     'avg_price' => $avg_prince,
+        //     'sum_prices' => $sum_prince,
+        // ]);
+
+
+        // ordernar os produtos por preço decrescente
+        // $results = DB::table('products')
+        //     ->orderBy('price', 'desc') // ordem decrescente
+        //     ->get();
+        // $this->showRawTable($results);
+
+        // buscar apenas os produtos com os 3 preços mais altos
+        $results = DB::table('products')
+            ->orderBy('price', 'desc') // ordem decrescente
+            ->limit(3) // limita o resultado a 3 produtos
+            ->get();
+        $this->showRawTable($results);
     }
 
     private function showRawData($data)
