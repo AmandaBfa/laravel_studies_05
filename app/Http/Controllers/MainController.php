@@ -176,11 +176,11 @@ class MainController extends Controller
         // $this->showRawTable($results);
 
         // buscar apenas os produtos com os 3 preços mais altos
-        $results = DB::table('products')
-            ->orderBy('price', 'desc') // ordem decrescente
-            ->limit(3) // limita o resultado a 3 produtos
-            ->get();
-        $this->showRawTable($results);
+        // $results = DB::table('products')
+        //     ->orderBy('price', 'desc') // ordem decrescente
+        //     ->limit(3) // limita o resultado a 3 produtos
+        //     ->get();
+        // $this->showRawTable($results);
     }
 
     private function showRawData($data)
